@@ -1,0 +1,576 @@
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.5">
+  <title>Профессиональные компетенции · Анна Макарова</title>
+  <style>
+    /* ----- сброс и база ----- */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: #0b0d15;
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      padding: 2rem 1.5rem;
+      color: #eef3ff;
+    }
+
+    .container {
+      max-width: 1320px;
+      width: 100%;
+      background: rgba(16, 20, 34, 0.7);
+      backdrop-filter: blur(6px);
+      border-radius: 3.5rem;
+      padding: 3rem 2.8rem;
+      box-shadow: 0 30px 60px -12px #000000cc, inset 0 1px 2px rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.03);
+      transition: all 0.2s;
+    }
+
+    /* ----- 1. градиентный заголовок с прозрачностью + имя ----- */
+    .header-group {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-bottom: 1.2rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+      padding-bottom: 0.8rem;
+    }
+
+    .gradient-headline {
+      font-size: clamp(2.4rem, 10vw, 4.6rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.05;
+      background: linear-gradient(145deg, #d4e2ff 0%, #a78bfa 35%, #f472b6 70%, #fbbf7c 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      text-shadow: 0 0 50px rgba(167, 139, 250, 0.2);
+      display: inline-block;
+    }
+
+    .name-accent {
+      font-size: clamp(1.2rem, 3.5vw, 2rem);
+      font-weight: 500;
+      color: #b9c7f0;
+      background: rgba(167, 139, 250, 0.08);
+      padding: 0.3rem 1.8rem;
+      border-radius: 60px;
+      border: 1px solid rgba(167, 139, 250, 0.15);
+      backdrop-filter: blur(4px);
+      letter-spacing: 0.02em;
+      white-space: nowrap;
+      margin-top: 0.5rem;
+    }
+
+    .name-accent span {
+      color: #f472b6;
+      font-weight: 400;
+    }
+
+    /* акцентная линия под заголовком */
+    .accent-rule {
+      width: 100%;
+      height: 3px;
+      background: linear-gradient(90deg, #a78bfa, #f472b6, #fbbf7c);
+      border-radius: 6px;
+      margin: 0.2rem 0 2.2rem 0;
+      opacity: 0.3;
+    }
+
+    /* ----- 2. карточки компетенций (с анимацией) ----- */
+    .competences-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.8rem;
+      margin-bottom: 3.2rem;
+    }
+
+    .comp-card {
+      background: rgba(24, 30, 54, 0.6);
+      backdrop-filter: blur(4px);
+      border: 1px solid rgba(255, 255, 255, 0.04);
+      border-radius: 2rem;
+      padding: 1.8rem 1.4rem;
+      transition: all 0.25s cubic-bezier(0.2, 0.9, 0.4, 1);
+      box-shadow: 0 8px 20px -8px rgba(0, 0, 0, 0.5);
+      cursor: default;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .comp-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 30% 20%, rgba(167, 139, 250, 0.12), transparent 70%);
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+
+    .comp-card:hover {
+      transform: translateY(-6px) scale(1.01);
+      border-color: rgba(167, 139, 250, 0.35);
+      box-shadow: 0 20px 35px -8px #7c6df066, 0 0 0 1px rgba(167, 139, 250, 0.1);
+      background: rgba(32, 40, 72, 0.7);
+    }
+
+    .comp-card:hover::before {
+      opacity: 1;
+    }
+
+    .comp-card .card-number {
+      display: inline-block;
+      font-size: 0.7rem;
+      font-weight: 600;
+      background: rgba(167, 139, 250, 0.2);
+      padding: 0.1rem 0.9rem;
+      border-radius: 40px;
+      color: #b7a9ff;
+      letter-spacing: 0.04em;
+      border: 1px solid rgba(167, 139, 250, 0.1);
+      margin-bottom: 0.7rem;
+    }
+
+    .comp-card h3 {
+      font-size: 1.3rem;
+      font-weight: 600;
+      color: #e2eaff;
+      margin-bottom: 0.6rem;
+      letter-spacing: -0.01em;
+      background: linear-gradient(135deg, #f0f4ff, #c8d2f0);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .comp-card ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .comp-card ul li {
+      font-size: 0.9rem;
+      color: #b0bbdf;
+      padding: 0.25rem 0 0.25rem 1.2rem;
+      position: relative;
+      line-height: 1.4;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.02);
+    }
+
+    .comp-card ul li:last-child {
+      border-bottom: none;
+    }
+
+    .comp-card ul li::before {
+      content: '▹';
+      position: absolute;
+      left: 0;
+      color: #f472b6;
+      font-size: 0.9rem;
+    }
+
+    /* ----- 4. расшифровка компетенций (кейсы) в выделенных блоках ----- */
+    .cases-section {
+      margin: 2.8rem 0 3.2rem;
+    }
+
+    .cases-title {
+      font-size: 1.3rem;
+      font-weight: 600;
+      color: #c4cef0;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 1.6rem;
+    }
+
+    .cases-title small {
+      background: #7c6df0;
+      padding: 0.1rem 1.2rem;
+      border-radius: 40px;
+      font-size: 0.7rem;
+      font-weight: 500;
+      color: #fff;
+      letter-spacing: 0.03em;
+    }
+
+    .cases-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1.8rem;
+    }
+
+    .case-block {
+      background: rgba(18, 24, 45, 0.6);
+      backdrop-filter: blur(2px);
+      border-left: 6px solid #a78bfa;
+      border-radius: 1.5rem;
+      padding: 1.6rem 1.8rem;
+      transition: all 0.2s ease;
+      box-shadow: 0 6px 16px -8px #00000055;
+    }
+
+    .case-block:hover {
+      background: rgba(32, 40, 72, 0.7);
+      border-left-color: #f472b6;
+      transform: scale(1.01);
+      box-shadow: 0 12px 28px -10px #a78bfa44;
+    }
+
+    .case-block strong {
+      display: block;
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: #dce4ff;
+      margin-bottom: 0.4rem;
+    }
+
+    .case-block p {
+      color: #b5c0e5;
+      font-size: 0.92rem;
+      line-height: 1.5;
+    }
+
+    .case-tag {
+      display: inline-block;
+      background: rgba(167, 139, 250, 0.15);
+      padding: 0.2rem 1.2rem;
+      border-radius: 30px;
+      font-size: 0.7rem;
+      font-weight: 500;
+      color: #c5b6ff;
+      margin-top: 0.6rem;
+      border: 1px solid rgba(167, 139, 250, 0.15);
+    }
+
+    /* ----- 5. сетка инструментов (теги) ----- */
+    .tools-section {
+      margin-top: 2.2rem;
+    }
+
+    .tools-label {
+      font-size: 1rem;
+      font-weight: 500;
+      color: #99a6cf;
+      letter-spacing: 0.03em;
+      margin-bottom: 1.2rem;
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+    }
+
+    .tools-label::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, #3d4570, transparent);
+    }
+
+    .tools-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.8rem 1rem;
+      align-items: center;
+    }
+
+    .tool-tag {
+      background: rgba(42, 50, 82, 0.5);
+      backdrop-filter: blur(2px);
+      padding: 0.4rem 1.6rem;
+      border-radius: 60px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: #ccd6f0;
+      border: 1px solid rgba(255, 255, 255, 0.04);
+      transition: all 0.15s ease;
+      letter-spacing: 0.02em;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+    }
+
+    .tool-tag:hover {
+      background: #a78bfa;
+      color: #0b0d15;
+      border-color: #a78bfa;
+      transform: scale(1.05) translateY(-2px);
+      box-shadow: 0 10px 20px -8px #a78bfa66;
+    }
+
+    .tool-tag.highlight {
+      background: rgba(244, 114, 182, 0.15);
+      border-color: #f472b666;
+      color: #fbb6d6;
+    }
+
+    .tool-tag.highlight:hover {
+      background: #f472b6;
+      color: #0b0d15;
+      border-color: #f472b6;
+    }
+
+    /* ----- адаптивность (мобильные) ----- */
+    @media (max-width: 720px) {
+      .container {
+        padding: 1.8rem 1.2rem;
+        border-radius: 2.2rem;
+      }
+
+      .header-group {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.2rem;
+      }
+
+      .name-accent {
+        white-space: normal;
+        font-size: 1.1rem;
+        padding: 0.2rem 1.4rem;
+        margin-top: 0.2rem;
+      }
+
+      .gradient-headline {
+        font-size: 2.4rem;
+      }
+
+      .competences-grid {
+        grid-template-columns: 1fr;
+        gap: 1.2rem;
+      }
+
+      .cases-grid {
+        grid-template-columns: 1fr;
+        gap: 1.2rem;
+      }
+
+      .comp-card {
+        padding: 1.4rem 1rem;
+      }
+
+      .case-block {
+        padding: 1.2rem 1.2rem;
+      }
+
+      .tools-tags {
+        gap: 0.5rem;
+      }
+
+      .tool-tag {
+        padding: 0.3rem 1.2rem;
+        font-size: 0.8rem;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .container {
+        padding: 1.2rem 0.8rem;
+      }
+
+      .gradient-headline {
+        font-size: 2rem;
+      }
+
+      .comp-card h3 {
+        font-size: 1.1rem;
+      }
+    }
+
+    /* акцентные элементы (визуальная иерархия) */
+    .accent-dot-group {
+      display: flex;
+      gap: 8px;
+      margin: 1.8rem 0 0.2rem 0;
+      justify-content: flex-end;
+      opacity: 0.3;
+    }
+    .accent-dot-group span {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+    }
+    .dot-purple { background: #a78bfa; }
+    .dot-pink { background: #f472b6; }
+    .dot-gold { background: #fbbf7c; }
+
+    .badge-soft {
+      display: inline-block;
+      background: rgba(167, 139, 250, 0.08);
+      padding: 0.1rem 1.2rem;
+      border-radius: 60px;
+      font-size: 0.7rem;
+      color: #8f9bc9;
+      letter-spacing: 0.02em;
+      border: 1px solid rgba(167, 139, 250, 0.05);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <!-- 1. заголовок + имя (градиент, прозрачность) -->
+    <div class="header-group">
+      <h1 class="gradient-headline">Профессиональные<br>компетенции</h1>
+      <div class="name-accent">
+        <span>✦</span> Макарова Анна
+      </div>
+    </div>
+    <div class="accent-rule"></div>
+
+    <!-- 2. карточки компетенций (8 штук) с анимацией -->
+    <div class="competences-grid">
+      <!-- 1 -->
+      <div class="comp-card">
+        <span class="card-number">01</span>
+        <h3>Руководство финансовой функцией</h3>
+        <ul>
+          <li>Бюджетирование: БДР, БДДС, прогнозный баланс</li>
+          <li>Казначейство, ликвидность, кассовые разрывы</li>
+          <li>Финансовый контроль, лимиты, матрицы полномочий</li>
+          <li>Управленческая отчётность для собственников</li>
+        </ul>
+      </div>
+      <!-- 2 -->
+      <div class="comp-card">
+        <span class="card-number">02</span>
+        <h3>Стратегическое управление финансами</h3>
+        <ul>
+          <li>Финансовая стратегия под цели бизнеса</li>
+          <li>Управление рентабельностью и оборотным капиталом</li>
+          <li>Поддержка коммерческих решений</li>
+          <li>Прогнозы, сценарии, рекомендации</li>
+        </ul>
+      </div>
+      <!-- 3 -->
+      <div class="comp-card">
+        <span class="card-number">03</span>
+        <h3>Налоги, МСФО / РСБУ, риск-менеджмент</h3>
+        <ul>
+          <li>Налоговое планирование и оценка последствий</li>
+          <li>Отчётность по РСБУ, МСФО, стандартам группы</li>
+          <li>Выявление финансовых, валютных рисков</li>
+          <li>Fast close, контроль качества отчётности</li>
+        </ul>
+      </div>
+      <!-- 4 -->
+      <div class="comp-card">
+        <span class="card-number">04</span>
+        <h3>Международные расчёты и переговоры</h3>
+        <ul>
+          <li>Валютные платежи, валютный контроль</li>
+          <li>Экспертиза ВЭД-контрактов, Incoterms</li>
+          <li>Переговоры с банками, поставщиками, инвесторами</li>
+          <li>Управление валютными и страновыми рисками</li>
+        </ul>
+      </div>
+      <!-- 5 -->
+      <div class="comp-card">
+        <span class="card-number">05</span>
+        <h3>Проектное финансирование</h3>
+        <ul>
+          <li>Кредитные линии, гарантии, аккредитивы</li>
+          <li>Структура финансирования проектов</li>
+          <li>Взаимодействие с банками, финансовые модели</li>
+          <li>Контроль ковенант и графиков погашения</li>
+        </ul>
+      </div>
+      <!-- 6 -->
+      <div class="comp-card">
+        <span class="card-number">06</span>
+        <h3>Инвестиционные проекты</h3>
+        <ul>
+          <li>Оценка NPV, IRR, срок окупаемости</li>
+          <li>Финансовые модели, потребность в финансировании</li>
+          <li>Сценарный анализ, стресс-тестирование</li>
+          <li>Инвестиционные заключения</li>
+        </ul>
+      </div>
+      <!-- 7 -->
+      <div class="comp-card">
+        <span class="card-number">07</span>
+        <h3>Автоматизация и ИИ-инструменты</h3>
+        <ul>
+          <li>Автоматизация бюджетирования, казначейства</li>
+          <li>Постановка требований к 1С, ERP, BI</li>
+          <li>ИИ для анализа данных, прогнозов</li>
+          <li>Сокращение ручных операций</li>
+        </ul>
+      </div>
+      <!-- 8 -->
+      <div class="comp-card">
+        <span class="card-number">08</span>
+        <h3>Создание функции + формирование команд</h3>
+        <ul>
+          <li>Проектирование структуры, модели, регламентов</li>
+          <li>Постановка бюджетирования, учёта, контроля</li>
+          <li>Подбор, адаптация, развитие специалистов</li>
+          <li>Постановка KPI и взаимодействие с бизнесом</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- 4. расшифровка компетенций (кейсы / выделенные блоки) -->
+    <div class="cases-section">
+      <div class="cases-title">
+        <span>📌</span> Ключевые кейсы <small>расшифровка компетенций</small>
+      </div>
+      <div class="cases-grid">
+        <div class="case-block">
+          <strong>Привлечение финансирования > 7 млрд руб.</strong>
+          <p>Организация синдицированного кредита, банковских гарантий и аккредитивов для крупных проектов.</p>
+          <span class="case-tag">проектное финансирование</span>
+        </div>
+        <div class="case-block">
+          <strong>Рост рентабельности с 15% до 23%</strong>
+          <p>Оптимизация структуры затрат, пересмотр ценообразования и внедрение системы KPI.</p>
+          <span class="case-tag">управление прибылью</span>
+        </div>
+        <div class="case-block">
+          <strong>Финансовая функция с нуля (3 проекта)</strong>
+          <p>Проектирование структуры, модели, регламентов, подбор команд и настройка отчётности.</p>
+          <span class="case-tag">построение команды</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 5. сетка инструментов (теги) + дополнительные акценты -->
+    <div class="tools-section">
+      <div class="tools-label">
+        <span>🧰</span> Инструменты &amp; технологии
+      </div>
+      <div class="tools-tags">
+        <span class="tool-tag">1С</span>
+        <span class="tool-tag highlight">Excel (Power Query)</span>
+        <span class="tool-tag">AI-аналитика</span>
+        <span class="tool-tag">Банк-клиент</span>
+        <span class="tool-tag">Power BI</span>
+        <span class="tool-tag">SAP</span>
+        <span class="tool-tag">Tableau</span>
+        <span class="tool-tag">Python (pandas)</span>
+        <span class="tool-tag">MS Dynamics</span>
+      </div>
+      <!-- акцентные теги (стратегическое планирование, риск-менеджмент, ИИ-трансформация) -->
+      <div style="display: flex; align-items: center; gap: 1.2rem; margin-top: 2rem; flex-wrap: wrap;">
+        <span class="badge-soft">⚡ стратегическое планирование</span>
+        <span class="badge-soft" style="background: rgba(244,114,182,0.08); border-color:rgba(244,114,182,0.1);">📈 риск-менеджмент</span>
+        <span class="badge-soft" style="background: rgba(251,191,124,0.08); border-color:rgba(251,191,124,0.1);">🤖 ИИ-трансформация</span>
+      </div>
+    </div>
+
+    <!-- акцентные элементы (иерархия) -->
+    <div class="accent-dot-group">
+      <span class="dot-purple"></span>
+      <span class="dot-pink"></span>
+      <span class="dot-gold"></span>
+    </div>
+  </div>
+</body>
+</html>
