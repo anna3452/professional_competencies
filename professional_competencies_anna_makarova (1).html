@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Профессиональные компетенции Макаровой Анны — финансового директора." />
+  <title>Профессиональные компетенции — Макарова Анна</title>
+
+  <style>
+    :root {
+      --bg: #07111f;
+      --bg-soft: #0b1728;
+      --card: rgba(17, 31, 50, 0.78);
+      --card-hover: rgba(22, 42, 66, 0.96);
+      --text: #f5f7fb;
+      --muted: #aeb9ca;
+      --line: rgba(255, 255, 255, 0.09);
+      --blue: #42a5ff;
+      --cyan: #63e6e2;
+      --violet: #9b8cff;
+      --gold: #f1c76a;
+      --shadow: 0 24px 70px rgba(0, 0, 0, 0.28);
+      --radius-xl: 28px;
+      --radius-lg: 22px;
+      --radius-md: 14px;
+      --transition: 260ms ease;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: Inter, "Segoe UI", Arial, sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at 12% 10%, rgba(66, 165, 255, 0.16), transparent 31%),
+        radial-gradient(circle at 88% 18%, rgba(155, 140, 255, 0.14), transparent 28%),
+        radial-gradient(circle at 55% 90%, rgba(99, 230, 226, 0.09), transparent 34%),
+        linear-gradient(150deg, #050b14 0%, #07111f 44%, #091828 100%);
+      line-height: 1.65;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.18;
+      background-image:
+        linear-gradient(rgba(255,255,255,.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,.025) 1px, transparent 1px);
+      background-size: 44px 44px;
+      mask-image: linear-gradient(to bottom, black, transparent 85%);
+    }
+
+    .page {
+      width: min(1180px, calc(100% - 40px));
+      margin: 0 auto;
+      padding: 56px 0 80px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      padding: 54px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-xl);
+      background:
+        linear-gradient(135deg, rgba(255,255,255,.09), rgba(255,255,255,.025)),
+        rgba(9, 22, 38, 0.75);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(18px);
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      width: 340px;
+      height: 340px;
+      right: -120px;
+      top: -140px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--blue), var(--violet));
+      opacity: 0.18;
+      filter: blur(14px);
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 18px;
+      color: var(--cyan);
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 34px;
+      height: 2px;
+      border-radius: 99px;
+      background: linear-gradient(90deg, var(--cyan), var(--blue));
+    }
+
+    h1 {
+      margin: 0;
+      max-width: 900px;
+      font-size: clamp(2.5rem, 6vw, 5.4rem);
+      line-height: 0.98;
+      letter-spacing: -0.055em;
+      font-weight: 850;
+      background: linear-gradient(
+        110deg,
+        rgba(255,255,255,.98) 6%,
+        rgba(99,230,226,.95) 40%,
+        rgba(66,165,255,.93) 66%,
+        rgba(155,140,255,.86) 100%
+      );
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      text-shadow: 0 0 34px rgba(66, 165, 255, 0.08);
+    }
+
+    .name {
+      margin: 22px 0 0;
+      color: rgba(255,255,255,.84);
+      font-size: clamp(1.15rem, 2.4vw, 1.55rem);
+      letter-spacing: 0.02em;
+    }
+
+    .name strong {
+      color: var(--text);
+      font-weight: 750;
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 32px;
+    }
+
+    .hero-meta span {
+      padding: 9px 14px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      color: var(--muted);
+      background: rgba(255,255,255,.045);
+      font-size: 0.86rem;
+    }
+
+    .section-heading {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      align-items: center;
+      gap: 18px;
+      margin: 52px 0 22px;
+    }
+
+    .section-heading h2 {
+      margin: 0;
+      font-size: clamp(1.45rem, 3vw, 2rem);
+      letter-spacing: -0.025em;
+    }
+
+    .section-heading .line {
+      height: 1px;
+      background: linear-gradient(90deg, var(--line), transparent);
+    }
+
+    .competency-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      position: relative;
+      min-height: 100%;
+      padding: 28px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      background: linear-gradient(145deg, rgba(255,255,255,.055), rgba(255,255,255,.018)), var(--card);
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.16);
+      overflow: hidden;
+      isolation: isolate;
+      transition:
+        transform var(--transition),
+        border-color var(--transition),
+        background var(--transition),
+        box-shadow var(--transition);
+    }
+
+    .card::before {
+      content: "";
+      position: absolute;
+      inset: 0 auto 0 0;
+      width: 4px;
+      background: linear-gradient(to bottom, var(--cyan), var(--blue), var(--violet));
+      opacity: 0.75;
+      transition: width var(--transition), opacity var(--transition);
+    }
+
+    .card::after {
+      content: "";
+      position: absolute;
+      width: 210px;
+      height: 210px;
+      right: -120px;
+      bottom: -130px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(66,165,255,.20), transparent 66%);
+      z-index: -1;
+      transition: transform 420ms ease;
+    }
+
+    .card:hover {
+      transform: translateY(-7px);
+      border-color: rgba(99, 230, 226, 0.30);
+      background: linear-gradient(145deg, rgba(255,255,255,.075), rgba(255,255,255,.025)), var(--card-hover);
+      box-shadow: 0 26px 62px rgba(0, 0, 0, 0.29);
+    }
+
+    .card:hover::before {
+      width: 6px;
+      opacity: 1;
+    }
+
+    .card:hover::after {
+      transform: translate(-24px, -20px) scale(1.18);
+    }
+
+    .card-top {
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+
+    .number {
+      flex: 0 0 auto;
+      display: grid;
+      place-items: center;
+      width: 44px;
+      height: 44px;
+      border-radius: 13px;
+      color: #06111e;
+      background: linear-gradient(135deg, var(--cyan), var(--blue));
+      font-weight: 900;
+      box-shadow: 0 10px 28px rgba(66, 165, 255, .24);
+    }
+
+    .card h3 {
+      margin: 2px 0 0;
+      font-size: 1.16rem;
+      line-height: 1.3;
+      letter-spacing: -0.012em;
+    }
+
+    .card ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .card li {
+      position: relative;
+      padding-left: 20px;
+      color: var(--muted);
+      margin-top: 11px;
+      font-size: 0.96rem;
+    }
+
+    .card li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0.66em;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--cyan), var(--blue));
+      box-shadow: 0 0 0 4px rgba(99, 230, 226, 0.07);
+    }
+
+    .case-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .case {
+      padding: 24px;
+      border-radius: var(--radius-lg);
+      border: 1px solid rgba(241, 199, 106, 0.19);
+      background:
+        linear-gradient(140deg, rgba(241,199,106,.09), rgba(255,255,255,.025)),
+        rgba(14, 28, 45, .78);
+      box-shadow: 0 16px 40px rgba(0,0,0,.13);
+    }
+
+    .case-label {
+      display: inline-block;
+      margin-bottom: 11px;
+      color: var(--gold);
+      font-size: .74rem;
+      font-weight: 850;
+      letter-spacing: .13em;
+      text-transform: uppercase;
+    }
+
+    .case h3 {
+      margin: 0 0 9px;
+      font-size: 1.06rem;
+    }
+
+    .case p {
+      margin: 0;
+      color: var(--muted);
+      font-size: .94rem;
+    }
+
+    .tools {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding: 24px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      background: rgba(14, 27, 44, 0.62);
+      backdrop-filter: blur(14px);
+    }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      min-height: 38px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(66, 165, 255, 0.18);
+      color: #d8e7f7;
+      background:
+        linear-gradient(135deg, rgba(66,165,255,.12), rgba(155,140,255,.08));
+      font-size: .88rem;
+      font-weight: 650;
+      transition: transform var(--transition), border-color var(--transition), background var(--transition);
+    }
+
+    .tag:hover {
+      transform: translateY(-3px);
+      border-color: rgba(99, 230, 226, .45);
+      background:
+        linear-gradient(135deg, rgba(99,230,226,.18), rgba(66,165,255,.15));
+    }
+
+    footer {
+      margin-top: 54px;
+      padding-top: 22px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      color: #8290a3;
+      font-size: .84rem;
+    }
+
+    @media (max-width: 900px) {
+      .competency-grid,
+      .case-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero {
+        padding: 38px 30px;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .page {
+        width: min(100% - 22px, 1180px);
+        padding: 18px 0 46px;
+      }
+
+      .hero {
+        padding: 30px 22px;
+        border-radius: 22px;
+      }
+
+      h1 {
+        font-size: clamp(2.35rem, 15vw, 3.35rem);
+      }
+
+      .section-heading {
+        margin-top: 36px;
+      }
+
+      .section-heading .line {
+        display: none;
+      }
+
+      .card,
+      .case,
+      .tools {
+        border-radius: 18px;
+      }
+
+      .card {
+        padding: 23px 21px;
+      }
+
+      .card-top {
+        gap: 13px;
+      }
+
+      .number {
+        width: 40px;
+        height: 40px;
+      }
+
+      footer {
+        flex-direction: column;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        scroll-behavior: auto !important;
+        transition: none !important;
+        animation: none !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <main class="page">
+    <header class="hero">
+      <div class="eyebrow">Finance Leadership Profile</div>
+      <h1>Профессиональные компетенции</h1>
+      <p class="name"><strong>Макарова Анна</strong> · Финансовый директор</p>
+
+      <div class="hero-meta" aria-label="Ключевые направления">
+        <span>Стратегия и управление</span>
+        <span>Финансирование и инвестиции</span>
+        <span>МСФО / РСБУ</span>
+        <span>Автоматизация и ИИ</span>
+      </div>
+    </header>
+
+    <section aria-labelledby="competencies-title">
+      <div class="section-heading">
+        <h2 id="competencies-title">Ключевые компетенции</h2>
+        <div class="line"></div>
+      </div>
+
+      <div class="competency-grid">
+        <article class="card">
+          <div class="card-top">
+            <div class="number">01</div>
+            <h3>Руководство финансовой функцией</h3>
+          </div>
+          <ul>
+            <li>Организация процессов бюджетирования: БДР, БДДС, прогнозный баланс, план-фактный анализ.</li>
+            <li>Управление казначейством, платежным календарем, ликвидностью и кассовыми разрывами.</li>
+            <li>Построение системы финансового контроля, лимитов, регламентов и матриц полномочий.</li>
+            <li>Контроль исполнения бюджетов и подготовка управленческой отчетности для собственников.</li>
+          </ul>
+        </article>
+
+        <article class="card">
+          <div class="card-top">
+            <div class="number">02</div>
+            <h3>Стратегическое и операционное управление финансами</h3>
+          </div>
+          <ul>
+            <li>Разработка финансовой стратегии в соответствии с целями бизнеса.</li>
+            <li>Управление рентабельностью, оборотным капиталом, денежными потоками и структурой затрат.</li>
+            <li>Финансовая поддержка операционных и коммерческих решений.</li>
+            <li>Подготовка прогнозов, сценариев развития и рекомендаций для руководства.</li>
+          </ul>
+        </article>
+
+        <article class="card">
+          <div class="card-top">
+            <div class="number">03</div>
+            <h3>Налоговое планирование, МСФО / РСБУ, риск-менеджмент, Fast close</h3>
+          </div>
+          <ul>
+            <li>Налоговое планирование и оценка налоговых последствий сделок и бизнес-решений.</li>
+            <li>Организация подготовки отчетности по РСБУ, МСФО и стандартам группы.</li>
+            <li>Выявление финансовых, налоговых, валютных и договорных рисков, разработка мер контроля.</li>
+            <li>Сокращение сроков закрытия периода, внедрение Fast close и контроль качества отчетности.</li>
+          </ul>
+        </article>
+
+        <article class="card">
+          <div class="card-top">
+            <div class="number">04</div>
+            <h3>Международные расчеты и переговоры</h3>
+          </div>
+          <ul>
+            <li>Организация международных расчетов, валютных платежей и соблюдение требований валютного контроля.</li>
+            <li>Финансовая экспертиза внешнеэкономических контрактов, условий оплаты и Incoterms.</li>
+            <li>Переговоры с российскими и зарубежными банками, поставщиками, заказчиками и инвесторами.</li>
+            <li>Управление валютными, страновыми и контрагентскими рисками.</li>
+          </ul>
+        </article>
+
+        <article class="card">
+          <div class="card-top">
+            <div class="number">05</div>
+            <h3>Проектное финансирование и финансовые инструменты</h3>
+          </div>
+          <ul>
+            <li>Привлечение кредитных линий, банковских гарантий, аккредитивов и иных инструментов финансирования.</li>
+            <li>Формирование структуры финансирования проектов и расчет потребности в заемном капитале.</li>
+            <li>Взаимодействие с банками, подготовка финансовых моделей и документов для кредитных комитетов.</li>
+            <li>Контроль ковенант, стоимости финансирования, лимитов и графиков погашения.</li>
+          </ul>
+        </article>
+
+        <article class="card">
+          <div class="card-top">
+            <div class="number">06</div>
+            <h3>Инвестиционные проекты и сценарное моделирование</h3>
+          </div>
+          <ul>
+            <li>Оценка инвестиционных проектов с использованием NPV, IRR, срока окупаемости и других показателей.</li>
+            <li>Разработка финансовых моделей и расчет потребности в финансировании.</li>
+            <li>Проведение сценарного анализа и стресс-тестирования ключевых предпосылок.</li>
+            <li>Подготовка инвестиционных заключений и рекомендаций для принятия решений.</li>
+          </ul>
+        </article>
+
+        <article class="card">
+          <div class="card-top">
+            <div class="number">07</div>
+            <h3>Автоматизация и ИИ-инструменты</h3>
+          </div>
+          <ul>
+            <li>Автоматизация бюджетирования, управленческой отчетности, казначейства и финансового контроля.</li>
+            <li>Постановка требований к доработке 1С, ERP, BI-систем и интеграциям с банками.</li>
+            <li>Использование ИИ-инструментов для анализа данных, подготовки прогнозов и проверки документов.</li>
+            <li>Сокращение ручных операций, повышение скорости и качества финансовых процессов.</li>
+          </ul>
+        </article>
+
+        <article class="card">
+          <div class="card-top">
+            <div class="number">08</div>
+            <h3>Создание финансовой функции с нуля и формирование команд</h3>
+          </div>
+          <ul>
+            <li>Проектирование структуры финансовой службы, распределение ролей и зон ответственности.</li>
+            <li>Разработка финансовой модели, регламентов, форм отчетности и контрольных процедур.</li>
+            <li>Подбор, адаптация и развитие сотрудников финансовой команды.</li>
+            <li>Формирование системы KPI, управленческой коммуникации и взаимодействия с бизнес-подразделениями.</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section aria-labelledby="cases-title">
+      <div class="section-heading">
+        <h2 id="cases-title">Как компетенции проявляются в работе</h2>
+        <div class="line"></div>
+      </div>
+
+      <div class="case-grid">
+        <article class="case">
+          <span class="case-label">Кейс 01</span>
+          <h3>Управление ликвидностью</h3>
+          <p>Формирование платежного календаря, приоритизация платежей, контроль кассовых разрывов и подготовка сценариев финансирования.</p>
+        </article>
+
+        <article class="case">
+          <span class="case-label">Кейс 02</span>
+          <h3>Привлечение финансирования</h3>
+          <p>Подготовка финансовой модели, кредитного пакета, переговоры с банками и последующий контроль ковенант и графиков погашения.</p>
+        </article>
+
+        <article class="case">
+          <span class="case-label">Кейс 03</span>
+          <h3>Трансформация финансовой функции</h3>
+          <p>Создание структуры службы, регламентов, отчетности и системы контроля с одновременной автоматизацией ключевых процессов.</p>
+        </article>
+      </div>
+    </section>
+
+    <section aria-labelledby="tools-title">
+      <div class="section-heading">
+        <h2 id="tools-title">Методы и инструменты</h2>
+        <div class="line"></div>
+      </div>
+
+      <div class="tools">
+        <span class="tag">БДР</span>
+        <span class="tag">БДДС</span>
+        <span class="tag">Прогнозный баланс</span>
+        <span class="tag">План-фактный анализ</span>
+        <span class="tag">МСФО</span>
+        <span class="tag">РСБУ</span>
+        <span class="tag">Fast close</span>
+        <span class="tag">NPV</span>
+        <span class="tag">IRR</span>
+        <span class="tag">Stress testing</span>
+        <span class="tag">Project finance</span>
+        <span class="tag">Кредитные линии</span>
+        <span class="tag">Банковские гарантии</span>
+        <span class="tag">Аккредитивы</span>
+        <span class="tag">Incoterms</span>
+        <span class="tag">Валютный контроль</span>
+        <span class="tag">1С</span>
+        <span class="tag">ERP</span>
+        <span class="tag">BI-системы</span>
+        <span class="tag">ИИ-инструменты</span>
+        <span class="tag">KPI</span>
+        <span class="tag">Risk management</span>
+      </div>
+    </section>
+
+    <footer>
+      <span>Макарова Анна · Профессиональный профиль</span>
+      <span>Finance · Strategy · Transformation</span>
+    </footer>
+  </main>
+</body>
+</html>
